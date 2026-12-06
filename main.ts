@@ -221,6 +221,9 @@ function main(): void {
 
     // P(no breakout at all) from platform drift + established-game slope.
     let pNone = sigmoid((0.085 - drift) / 0.02 + (-0.017 - estMed) / 0.004);
+    // Safety valve on the gate: a single near-certain candidate (p >= 0.7)
+    // caps P(no breakout) at 0.2, so a flat-looking week cannot veto a
+    // breakout the per-game model is confident about.
     if (maxP >= 0.7) pNone = Math.min(pNone, 0.2);
 
     // Choose k by deterministic Monte-Carlo over the fitted probabilities.
